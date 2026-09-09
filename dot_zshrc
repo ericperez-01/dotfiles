@@ -19,6 +19,9 @@ unset __mamba_setup
 # Shared aliases (bash + zsh)
 [ -f "$HOME/.config/shell/common.sh" ] && source "$HOME/.config/shell/common.sh"
 
+# Codex with approvals and sandbox disabled
+alias cx='codex --dangerously-bypass-approvals-and-sandbox'
+
 # macOS-only aliases
 alias ytdl="yt-dlp -x --audio-format mp3"
 alias move="rsync -avzh --remove-source-files --progress"
