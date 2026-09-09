@@ -18,8 +18,14 @@ alias ll='ls -alF'
 alias la='ls -A'
 alias l='ls -CF'
 
-# Claude Code
-alias cc='claude --dangerously-skip-permissions'
+# Claude Code. Both bypass permissions; they differ only in the model, and the model
+# is what the weekly plan limit is actually metered on: Fable may draw at most 50% of
+# the weekly allowance, Opus draws from the same pool with no sub-cap. Keeping them as
+# two names means reaching for Fable is a deliberate act, not the default.
+# opus[1m] is the 1M-context variant and matches the settings.json default, so `cc` is
+# explicit about what it was already getting rather than quietly changing it.
+alias cc="claude --dangerously-skip-permissions --model 'opus[1m]'"
+alias ccf='claude --dangerously-skip-permissions --model fable'
 
 # DeepSeek Harness (dsh), the Claude Code budget fallback. Like cc: no arguments opens the
 # interactive session (the web UI), arguments run one headless task and print the answer.
