@@ -19,17 +19,14 @@ unset __mamba_setup
 # Shared aliases (bash + zsh)
 [ -f "$HOME/.config/shell/common.sh" ] && source "$HOME/.config/shell/common.sh"
 
-# Codex, approvals and sandbox disabled. Three names for the three tiers Codex
-# actually offers, the same way cc/ccf are two names for two Claude models: the
-# tier is the whole difference, so it belongs in the name rather than in a flag
-# you remember to add. config.toml already defaults to Sol, so `cx` is explicit
-# about what it was getting rather than quietly changing it.
-#   cx  gpt-5.6-sol    flagship — hard reasoning, the default
-#   cxt gpt-5.6-terra  balanced quality, latency and cost
-#   cxl gpt-5.6-luna   fastest and cheapest — routing, extraction, bulk edits
-alias cx='codex --dangerously-bypass-approvals-and-sandbox --model gpt-5.6-sol'
-alias cxt='codex --dangerously-bypass-approvals-and-sandbox --model gpt-5.6-terra'
-alias cxl='codex --dangerously-bypass-approvals-and-sandbox --model gpt-5.6-luna'
+# Codex, approvals and sandbox disabled. Two choices, the same shape as cc/ccf:
+# the model and its reasoning effort are the whole difference, so both are named
+# rather than inherited from config.toml, which can then drift without moving
+# either alias.
+#   cx  gpt-5.6-sol  at high effort    — the standing default
+#   cxa gpt-6-astra  at medium effort  — the flagship, deliberately reached for
+alias cx='codex --dangerously-bypass-approvals-and-sandbox --model gpt-5.6-sol -c model_reasoning_effort=high'
+alias cxa='codex --dangerously-bypass-approvals-and-sandbox --model gpt-6-astra -c model_reasoning_effort=medium'
 
 # macOS-only aliases
 alias ytdl="yt-dlp -x --audio-format mp3"
